@@ -32,3 +32,42 @@
 .brutal-card.bg-green-400 {background:#cce7cb;}
 @media (hover:hover) { .brutal-button:hover {transform:translateY(-2px);} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;} }
+
+/* Ambient light sits behind the interface; only the glass samples that light. */
+#root { position:relative; isolation:isolate; overflow:clip; }
+#root::before, #root::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:50%;
+}
+#root::before {
+  width:min(43rem,78vw); height:20rem; top:8rem; left:-17%;
+  background:linear-gradient(145deg,#a7e2a99c,#67dcb722 78%);
+  transform:rotate(-24deg); filter:blur(42px);
+}
+#root::after {
+  width:min(32rem,62vw); height:16rem; top:20rem; right:-12%;
+  background:linear-gradient(120deg,#b4f6cfaa,#72bfa945);
+  transform:rotate(-32deg); filter:blur(30px);
+}
+.brutal-card.cursor-pointer {
+  border-color:#effff0c4;
+  box-shadow:inset 0 1px 1px #fff, inset 0 -2px 3px #78998233,
+    0 3px 8px #1736291c, 0 22px 54px -16px #163e3294 !important;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .brutal-card.cursor-pointer, .brutal-card.bg-brand-white {
+    background:linear-gradient(125deg,#fbfff3e8,#daeeded9);
+    -webkit-backdrop-filter:blur(24px) saturate(135%);
+    backdrop-filter:blur(24px) saturate(135%);
+  }
+}
+.brutal-card.cursor-pointer.bg-white { border:2px solid #37694e; }
+@media (max-width:640px) {
+  #root::before { filter:blur(24px); }
+  #root::after { filter:blur(18px); }
+}
+@media (prefers-reduced-transparency:reduce) {
+  #root::before, #root::after { display:none; }
+  .brutal-card.cursor-pointer, .brutal-card.bg-brand-white, .district-link {
+    backdrop-filter:none; -webkit-backdrop-filter:none; background:#eff6ed; color:#173b32;
+  }
+}
