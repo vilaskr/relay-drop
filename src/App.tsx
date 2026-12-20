@@ -229,7 +229,7 @@ export default function App() {
     }
 
     return (
-      <div className={`p-12 ${color} border-4 border-black rounded-lg shadow-[4px_4px_0px_#000] mb-6 flex flex-col items-center justify-center space-y-4`}>
+      <div className={`p-12 ${color} border border-brand-black/20 rounded-lg shadow-sm mb-6 flex flex-col items-center justify-center space-y-4`}>
         <motion.div
            animate={{ rotate: [0, 5, -5, 0] }}
            transition={{ repeat: Infinity, duration: 2 }}
@@ -244,32 +244,17 @@ export default function App() {
   return (
     <div className="min-h-screen px-4 pb-12 pt-8 sm:pt-20 selection:bg-brand-red selection:text-white">
       {/* Decorative Shapes */}
-      <div className="doodle-shape top-10 left-[10%] w-24 h-24 border-4 border-black rotate-12" />
-      <div className="doodle-shape top-40 right-[15%] w-16 h-16 bg-brand-yellow border-4 border-black rounded-full" />
-      <div className="doodle-shape bottom-20 left-[20%] w-20 h-20 bg-brand-red border-4 border-black -rotate-12" />
+      <div className="doodle-shape top-10 left-[10%] w-24 h-24 border border-brand-black/20 rotate-12" />
+      <div className="doodle-shape top-40 right-[15%] w-16 h-16 bg-brand-yellow border border-brand-black/20 rounded-full" />
+      <div className="doodle-shape bottom-20 left-[20%] w-20 h-20 bg-brand-red border border-brand-black/20 -rotate-12" />
       <div className="doodle-shape bottom-40 right-[5%] w-32 h-8 bg-black" />
 
       <div className="max-w-2xl mx-auto space-y-12">
         {/* Header */}
-        <header className="text-center space-y-4">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="inline-block p-1 bg-black text-brand-bg font-black text-xs uppercase px-3 rounded-full mb-2 tracking-widest"
-          >
-            v1.2 PREMIUM
-          </motion.div>
-          <motion.h1 
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="text-7xl font-black tracking-tighter uppercase sm:text-9xl relative inline-block"
-          >
-            Relay
-            <div className="absolute -top-4 -right-8 text-4xl rotate-12 text-brand-red">✦</div>
-          </motion.h1>
-          <p className="font-bold text-xl opacity-60 max-w-sm mx-auto">
-            Tactile, temporary, and internet-native file transfer.
-          </p>
+        <header className="relay-header">
+          <a href="https://utility-district.vercel.app/" className="district-link">← Utility District</a>
+          <h1>Relay <em>Drop.</em></h1>
+          <p>Share a file for ten minutes. Pick it up on another device with a PIN.</p>
         </header>
 
         <main className="space-y-10 relative">
@@ -311,25 +296,25 @@ export default function App() {
                       if (file) handleUpload(file);
                     }}
                   />
-                  <div className={`p-8 bg-brand-white border-4 border-black rounded-full shadow-[4px_4px_0px_#000] transition-all ${isDragOver ? "scale-125 rotate-12 bg-brand-red text-white" : "text-black"}`}>
+                  <div className={`p-8 bg-brand-white border border-brand-black/20 rounded-full shadow-sm transition-all ${isDragOver ? "scale-125 rotate-12 bg-brand-red text-white" : "text-black"}`}>
                     <Upload size={56} />
                   </div>
                   <div className="space-y-3">
-                    <h2 className="text-4xl font-black uppercase tracking-tight">Drop file to relay</h2>
+                    <h2 className="text-4xl font-semibold tracking-tight">Drop a file to share</h2>
                     <p className="font-bold opacity-50 italic text-base">MAX 10 MINUTE LIFETIME • UP TO 100MB</p>
                   </div>
                 </motion.div>
 
                 <div className="flex items-center space-x-6">
                   <div className="h-1 flex-1 bg-black opacity-10"></div>
-                  <span className="font-black uppercase text-base opacity-40 tracking-widest">Receive Relay</span>
+                  <span className="font-semibold text-base opacity-40 tracking-widest">Receive Relay</span>
                   <div className="h-1 flex-1 bg-black opacity-10"></div>
                 </div>
 
                 {/* Receiver Section */}
                 <div className="brutal-card bg-brand-white space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 className="font-black uppercase text-xl sm:text-2xl">Enter 6-digit PIN</h3>
+                    <h3 className="font-semibold text-xl sm:text-2xl">Enter 6-digit PIN</h3>
                     <div className="flex items-center gap-2 opacity-40 font-bold text-xs sm:text-sm">
                       <Smartphone size={16} />
                       <span className="truncate">{deviceInfo}</span>
@@ -365,10 +350,10 @@ export default function App() {
                 className="brutal-card bg-white space-y-10"
               >
                 <div className="flex flex-wrap justify-between items-end gap-2">
-                  <h2 className="text-3xl sm:text-5xl font-black uppercase">Relaying...</h2>
+                  <h2 className="text-3xl sm:text-5xl font-semibold">Relaying...</h2>
                   <span className="text-3xl sm:text-5xl font-black">{uploadProgress}%</span>
                 </div>
-                <div className="h-12 sm:h-16 w-full bg-brand-black border-4 border-black rounded-lg overflow-hidden relative">
+                <div className="h-12 sm:h-16 w-full bg-brand-black border border-brand-black/20 rounded-lg overflow-hidden relative">
                   <motion.div 
                     initial={{ width: 0 }}
                     animate={{ width: `${uploadProgress}%` }}
@@ -378,7 +363,7 @@ export default function App() {
                     <p className="font-black mix-blend-difference text-white uppercase text-sm tracking-tighter">Transferring Bytes</p>
                   </div>
                 </div>
-                <div className="flex items-center justify-center gap-3 text-brand-red font-black uppercase animate-pulse">
+                <div className="flex items-center justify-center gap-3 text-brand-red font-semibold animate-pulse">
                   <Loader2 className="animate-spin" />
                   <span>DO NOT REFRESH</span>
                 </div>
@@ -399,14 +384,14 @@ export default function App() {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", damping: 10 }}
-                    className="inline-flex p-4 sm:p-6 bg-green-400 border-4 border-black rounded-full mb-4 shadow-[4px_4px_0px_#111]"
+                    className="inline-flex p-4 sm:p-6 bg-green-400 border border-brand-black/20 rounded-full mb-4 shadow-sm"
                   >
                     <CheckCircle size={40} className="sm:hidden" />
                     <CheckCircle size={56} className="hidden sm:block" />
                   </motion.div>
                   
                   <div className="space-y-4">
-                    <h2 className="text-xl sm:text-3xl font-black uppercase opacity-60">Your Relay PIN</h2>
+                    <h2 className="text-xl sm:text-3xl font-semibold opacity-60">Your Relay PIN</h2>
                     <div className="flex items-center justify-center gap-1.5 sm:gap-4 flex-wrap">
                       {fileInfo.pin.split("").map((digit, i) => (
                         <motion.div
@@ -414,7 +399,7 @@ export default function App() {
                           initial={{ y: 40, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
                           transition={{ delay: 0.1 * i, type: "spring" }}
-                          className="w-12 h-16 sm:w-20 sm:h-28 bg-brand-white border-4 border-black rounded-lg flex items-center justify-center text-3xl sm:text-7xl font-black shadow-[4px_4px_0px_#111]"
+                          className="w-12 h-16 sm:w-20 sm:h-28 bg-brand-white border border-brand-black/20 rounded-lg flex items-center justify-center text-3xl sm:text-7xl font-black shadow-sm"
                         >
                           {digit}
                         </motion.div>
@@ -435,15 +420,15 @@ export default function App() {
                 {/* Share Link & QR */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                    <div className="brutal-card bg-brand-white flex flex-col items-center justify-center space-y-4">
-                      <h4 className="font-black uppercase text-sm opacity-60">Scan to download</h4>
-                      <div className="p-4 bg-white border-4 border-black rounded shadow-[4px_4px_0px_#000] w-full max-w-[200px] flex justify-center">
+                      <h4 className="font-semibold text-sm opacity-60">Scan to download</h4>
+                      <div className="p-4 bg-white border border-brand-black/20 rounded shadow-sm w-full max-w-[200px] flex justify-center">
                         <QRCodeCanvas value={getShareUrl()} size={140} level="H" includeMargin className="w-full h-auto max-w-full" />
                       </div>
                    </div>
                    <div className="brutal-card bg-brand-white flex flex-col justify-between space-y-6">
                       <div>
-                        <h4 className="font-black uppercase text-sm opacity-60 mb-2">Direct Link</h4>
-                        <p className="font-mono text-xs sm:text-sm break-all font-bold p-4 bg-brand-bg border-4 border-black/10 rounded">
+                        <h4 className="font-semibold text-sm opacity-60 mb-2">Direct Link</h4>
+                        <p className="font-mono text-xs sm:text-sm break-all font-bold p-4 bg-brand-bg border border-brand-black/20/10 rounded">
                           {getShareUrl()}
                         </p>
                       </div>
@@ -463,12 +448,12 @@ export default function App() {
                     transition={{ repeat: Infinity, duration: 2 }}
                     className="w-3 h-3 bg-green-400 rounded-full" 
                    />
-                   <span className="font-black uppercase text-xl leading-none">Awaiting Peer Connection</span>
+                   <span className="font-semibold text-xl leading-none">Awaiting Peer Connection</span>
                 </div>
 
                 <button 
                   onClick={() => setState("IDLE")}
-                  className="w-full text-center font-black uppercase underline p-6 hover:text-brand-red transition-colors text-xl"
+                  className="w-full text-center font-semibold underline p-6 hover:text-brand-red transition-colors text-xl"
                 >
                   Create another Relay
                 </button>
@@ -483,7 +468,7 @@ export default function App() {
                 className="space-y-6"
               >
                 <div className="brutal-card bg-white text-center">
-                  <h2 className="text-2xl sm:text-3xl font-black uppercase mb-8">Ready to receive</h2>
+                  <h2 className="text-2xl sm:text-3xl font-semibold mb-8">Ready to receive</h2>
                   
                   {renderFilePreview()}
 
@@ -502,7 +487,7 @@ export default function App() {
                     </button>
                     <button 
                       onClick={() => setState("IDLE")}
-                      className="font-black uppercase underline opacity-40 hover:opacity-100 transition-opacity p-2 text-sm"
+                      className="font-semibold underline opacity-40 hover:opacity-100 transition-opacity p-2 text-sm"
                     >
                       Cancel
                     </button>
@@ -511,7 +496,7 @@ export default function App() {
                 
                 <div className="brutal-card p-4 bg-brand-yellow flex items-center justify-center gap-2">
                    <Globe size={20} />
-                   <span className="font-black uppercase text-xs">Secure Ephemeral Transfer Enabled</span>
+                   <span className="font-semibold text-xs">Secure Ephemeral Transfer Enabled</span>
                 </div>
               </motion.div>
             )}
@@ -531,7 +516,7 @@ export default function App() {
                   <Loader2 size={80} className="text-brand-red" />
                 </motion.div>
                 <div className="space-y-2">
-                  <h2 className="text-4xl font-black uppercase italic">Locating Relay...</h2>
+                  <h2 className="text-4xl font-semibold italic">Locating Relay...</h2>
                   <p className="font-bold opacity-50">Establishing secure temporary byte stream</p>
                 </div>
               </motion.div>
@@ -557,13 +542,13 @@ export default function App() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
-                  className="inline-flex p-4 sm:p-6 bg-white border-4 border-black rounded-full mb-4 shadow-[8px_8px_0px_#000]"
+                  className="inline-flex p-4 sm:p-6 bg-white border border-brand-black/20 rounded-full mb-4 shadow-sm"
                 >
                     <Check size={48} className="sm:hidden" strokeWidth={4} />
                     <Check size={80} className="hidden sm:block" strokeWidth={4} />
                 </motion.div>
                 
-                <h2 className="text-4xl sm:text-7xl font-black uppercase italic tracking-tighter leading-tight">
+                <h2 className="text-4xl sm:text-7xl font-semibold italic tracking-tighter leading-tight">
                   ✓ FILE<br />DELIVERED
                 </h2>
                 
@@ -571,7 +556,7 @@ export default function App() {
                   initial={{ x: 100, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.4 }}
-                  className="inline-block px-6 py-3 border-4 border-black font-black uppercase text-xl sm:text-2xl bg-white shadow-[6px_6px_0px_#000] -rotate-2"
+                  className="inline-block px-6 py-3 border border-brand-black/20 font-semibold text-xl sm:text-2xl bg-white shadow-sm -rotate-2"
                 >
                   STAMPED SUCCESS
                 </motion.div>
@@ -589,13 +574,13 @@ export default function App() {
                 animate={{ y: 0, opacity: 1 }}
                 className="space-y-6"
               >
-                <div className="brutal-card bg-brand-red text-white text-center space-y-8">
-                  <div className="inline-flex p-4 sm:p-6 bg-white border-4 border-black rounded-full text-brand-red shadow-[4px_4px_0px_#000]">
+                <div className="brutal-card relay-error text-center space-y-8">
+                  <div className="inline-flex p-4 sm:p-6 bg-white border border-brand-black/20 rounded-full text-brand-red shadow-sm">
                     <AlertCircle size={40} className="sm:hidden" />
                     <AlertCircle size={64} className="hidden sm:block" />
                   </div>
                   <div className="space-y-4">
-                    <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter">Terminal Failure</h2>
+                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tighter">Transfer failed</h2>
                     <p className="text-lg sm:text-2xl font-bold border-t-2 border-white/20 pt-4 font-sans">{errorMsg}</p>
                   </div>
                 </div>
@@ -617,14 +602,14 @@ export default function App() {
         <footer className="text-center space-y-6 pt-16 font-sans">
           <div className="h-1 bg-black opacity-10 w-32 mx-auto" />
           <div className="flex flex-col items-center gap-3">
-             <div className="flex items-center justify-center gap-6 font-black uppercase text-sm tracking-widest opacity-30">
+             <div className="flex items-center justify-center gap-6 font-semibold text-sm tracking-widest opacity-30">
                <span>P2P Protocol</span>
                <div className="w-1.5 h-1.5 bg-black rounded-full" />
                <span>Zero Persistence</span>
                <div className="w-1.5 h-1.5 bg-black rounded-full" />
                <span>Ephemeral</span>
              </div>
-             <div id="footer-credits" className="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-wider px-4 py-1.5 border-2 border-black bg-white shadow-[3px_3px_0px_#000]">
+             <div id="footer-credits" className="inline-flex items-center gap-2 font-semibold text-xs sm:text-sm tracking-wider px-4 py-1.5 border-2 border-black bg-white shadow-sm">
                <span className="text-black/60">Credits</span>
                <span className="w-1 h-1 bg-black rounded-full" />
                <span className="text-black font-black">VILAS K R</span>
